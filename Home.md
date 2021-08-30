@@ -13,6 +13,7 @@ Find out more about the SILKC Path project at http://silkc-project.website/
 * [[Coding conventions]]
 * [[Database structure]]
 * [[Files structure]]
+* [[Importing institutions and training]]
 
 # User guides
 
