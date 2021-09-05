@@ -203,104 +203,118 @@ This table represents sessions (configured between two dates) of a given trainin
 
 ## training_session_skill
 
+This table stores the relationship between a training session and skills, both in terms of *required* skills to register to the training and in terms of skills *to be acquired* as a result of following the training.
+
 | Field               | Type       | Null | Key | Default | Purpose          |
 |---------------------|------------|------|-----|---------|----------------|
-| id                  | int(11)    | NO   | PRI | NULL    | auto_increment |
-| training_session_id | int(11)    | NO   | MUL | NULL    |                |
-| skill_id            | int(11)    | NO   | MUL | NULL    |                |
-| is_required         | tinyint(1) | NO   |     | 0       |                |
-| is_to_acquire       | tinyint(1) | NO   |     | 0       |                |
+| id                  | int(11)    | NO   | PRI | NULL    | Internal ID |
+| training_session_id | int(11)    | NO   | MUL | NULL    | Link to training_session.id.  |
+| skill_id            | int(11)    | NO   | MUL | NULL    | Link to skill.id. |
+| is_required         | tinyint(1) | NO   |     | 0       | 1 if this skill is required to enter the training session. 0 otherwise. |
+| is_to_acquire       | tinyint(1) | NO   |     | 0       | 1 if this skill will be acquired through the training session. 0 otherwise. |
 
 
 
 ## training_skill
 
-| Field         | Type       | Null | Key | Default | Extra          |
+This stable stores the relationship between a training and skills, both in terms of *required* skills to register to the training and in terms of skills *to be acquired* as a result of following the training.
+
+| Field         | Type       | Null | Key | Default | Purpose          |
 |---------------|------------|------|-----|---------|----------------|
-| id            | int(11)    | NO   | PRI | NULL    | auto_increment |
-| training_id   | int(11)    | NO   | MUL | NULL    |                |
-| skill_id      | int(11)    | NO   | MUL | NULL    |                |
-| is_required   | tinyint(1) | NO   |     | 0       |                |
-| is_to_acquire | tinyint(1) | NO   |     | 0       |                |
+| id            | int(11)    | NO   | PRI | NULL    | Internal ID |
+| training_id   | int(11)    | NO   | MUL | NULL    | Link to training.id. |
+| skill_id      | int(11)    | NO   | MUL | NULL    | Link to skill.id. |
+| is_required   | tinyint(1) | NO   |     | 0       | 1 if this skill is required to enter the training. 0 otherwise. |
+| is_to_acquire | tinyint(1) | NO   |     | 0       | 1 if this skill will be acquired through the training session. 0 otherwise. |
 
 
 ## user
 
 | Field                 | Type             | Null | Key | Default             | Purpose                         |
 |-----------------------|------------------|------|-----|---------------------|-------------------------------|
-| id                    | int(10) unsigned | NO   | PRI | NULL                | auto_increment                |
-| lastname              | varchar(255)     | YES  |     | NULL                |                               |
-| firstname             | varchar(255)     | YES  | MUL | NULL                |                               |
-| username              | varchar(100)     | YES  | UNI | NULL                |                               |
-| email                 | varchar(100)     | NO   | UNI | NULL                |                               |
-| api_token             | varchar(100)     | YES  | UNI | NULL                |                               |
-| created_at            | datetime         | YES  |     | current_timestamp() |                               |
-| updated_at            | datetime         | YES  |     | NULL                | on update current_timestamp() |
-| token_created_at      | datetime         | NO   |     | NULL                |                               |
-| roles                 | longtext         | NO   |     | NULL                |                               |
-| password              | varchar(255)     | NO   |     | NULL                |                               |
-| homepage              | varchar(255)     | YES  |     | NULL                |                               |
-| date_of_birth         | datetime         | YES  |     | NULL                |                               |
-| address               | longtext         | YES  |     | NULL                |                               |
-| completion            | int(10) unsigned | NO   |     | 0                   |                               |
-| is_validated          | tinyint(1)       | NO   |     | 0                   |                               |
-| is_suspended          | tinyint(1)       | NO   |     | 0                   |                               |
-| is_suspected          | tinyint(1)       | NO   |     | 0                   |                               |
-| is_searches_kept      | tinyint(1)       | NO   |     | 1                   |                               |
-| code                  | int(10) unsigned | YES  |     | NULL                |                               |
-| code_created_at       | datetime         | YES  |     | NULL                |                               |
-| is_listening_position | tinyint(1)       | NO   |     | 1                   |                               |
-| up_to_distance        | int(10) unsigned | YES  |     | NULL                |                               |
+| id                    | int(10) unsigned | NO   | PRI | NULL                | Internal ID.                |
+| lastname              | varchar(255)     | YES  |     | NULL                | User's lastname.  |
+| firstname             | varchar(255)     | YES  | MUL | NULL                | User's firstname.  |
+| username              | varchar(100)     | YES  | UNI | NULL                | User's login name.  |
+| email                 | varchar(100)     | NO   | UNI | NULL                | User's e-mail.  |
+| api_token             | varchar(100)     | YES  | UNI | NULL                | API token.  |
+| created_at            | datetime         | YES  |     | current_timestamp() | Timestamp. |
+| updated_at            | datetime         | YES  |     | NULL                | Timestamp. |
+| token_created_at      | datetime         | NO   |     | NULL                | Timestamp. |
+| roles                 | longtext         | NO   |     | NULL                | String representing a serialized array of roles. e.g. `a:1:{i:0;s:16:"ROLE_INSTITUTION";}` |
+| password              | varchar(255)     | NO   |     | NULL                | User's password. |
+| homepage              | varchar(255)     | YES  |     | NULL                | User's homepage (only used for institutions) |
+| date_of_birth         | datetime         | YES  |     | NULL                | Date of birth (year for final users, date for institutions) |
+| address               | longtext         | YES  |     | NULL                | Address string (mostly just city and country, to calculate proximity). |
+| completion            | int(10) unsigned | NO   |     | 0                   | Profile completion indicator (%) |
+| is_validated          | tinyint(1)       | NO   |     | 0                   | Whether this account has been validated. |
+| is_suspended          | tinyint(1)       | NO   |     | 0                   | Whether this account has been suspended. |
+| is_suspected          | tinyint(1)       | NO   |     | 0                   | Whether this account has been marked as suspicious (likely SPAM account that should be suspended, but still waiting for confirmation). |
+| is_searches_kept      | tinyint(1)       | NO   |     | 1                   | Whether we keep searches history for this user. |
+| code                  | int(10) unsigned | YES  |     | NULL                | ? |
+| code_created_at       | datetime         | YES  |     | NULL                | Timestamp. |
+| is_listening_position | tinyint(1)       | NO   |     | 1                   | Whether this user is open to job offers. |
+| up_to_distance        | int(10) unsigned | YES  |     | NULL                | Up to what distance (in km) this user is ready to drive/walk to work. |
 
 ## user_activity
 
+Records of a user's training activities (whether he/she followed specific training sessions and what score they give to those). Although the user follows a training session, the vote is on the training in general.
+
 | Field       | Type             | Null | Key | Default | Purpose        |
 |-------------|------------------|------|-----|---------|----------------|
-| id          | int(11)          | NO   | PRI | NULL    | Internal ID |
+| id          | int(11)          | NO   | PRI | NULL    | Internal ID. |
 | training_id | int(11)          | NO   | MUL | NULL    | Link to training.id. |
-| user_id     | int(10) unsigned | NO   | MUL | NULL    | Link to user.id |
-| score       | int(10) unsigned | NO   |     | 0       | ? |
-| created_at  | datetime         | YES  |     | NULL    | Timestamp |
-| updated_at  | datetime         | YES  |     | NULL    | Timestamp |
+| user_id     | int(10) unsigned | NO   | MUL | NULL    | Link to user.id. |
+| score       | int(10) unsigned | NO   |     | 0       | Score given by the user to this training. |
+| created_at  | datetime         | YES  |     | NULL    | Timestamp. |
+| updated_at  | datetime         | YES  |     | NULL    | Timestamp. |
 
 
 ## user_occupation
 
+Records of the user's work experience (which also gives us a look into their skills).
+
 | Field       | Type             | Null | Key | Default | Purpose        |
 |-------------|------------------|------|-----|---------|----------------|
-| id            | int(11)          | NO   | PRI | NULL    | auto_increment |
-| user_id       | int(10) unsigned | NO   | MUL | NULL    |                |
-| occupation_id | int(11)          | NO   | MUL | NULL    |                |
-| is_current    | tinyint(1)       | NO   |     | 0       |                |
-| is_previous   | tinyint(1)       | NO   |     | 0       |                |
-| is_desired    | tinyint(1)       | NO   |     | 0       |                |
+| id            | int(11)          | NO   | PRI | NULL    | Internal ID. |
+| user_id       | int(10) unsigned | NO   | MUL | NULL    | Link to user.id. |
+| occupation_id | int(11)          | NO   | MUL | NULL    | Link to occupatin.id. |
+| is_current    | tinyint(1)       | NO   |     | 0       | Whether this is a current job. |
+| is_previous   | tinyint(1)       | NO   |     | 0       | Whether this is a past job. |
+| is_desired    | tinyint(1)       | NO   |     | 0       | Whether this is a dream job. |
 
 
 ## user_search
 
+History of users' searches for jobs or training sessions.
+
 | Field       | Type             | Null | Key | Default | Purpose        |
 |-------------|------------------|------|-----|---------|----------------|
-| id             | int(11)          | NO   | PRI | NULL                | auto_increment |
-| user_id        | int(10) unsigned | NO   | MUL | NULL                |                |
-| occupation_id  | int(11)          | YES  | MUL | NULL                |                |
-| skill_id       | int(11)          | YES  | MUL | NULL                |                |
-| created_at     | datetime         | YES  |     | current_timestamp() |                |
-| count_results  | int(10) unsigned | NO   |     | 0                   |                |
-| count_searches | int(10) unsigned | NO   |     | 0                   |                |
-| is_active      | tinyint(1)       | NO   |     | 1                   |                |
+| id             | int(11)          | NO   | PRI | NULL                | Internal ID. |
+| user_id        | int(10) unsigned | NO   | MUL | NULL                | Link to user.id |
+| occupation_id  | int(11)          | YES  | MUL | NULL                | Link to occupation.id |
+| skill_id       | int(11)          | YES  | MUL | NULL                | Link to skill.id |
+| created_at     | datetime         | YES  |     | current_timestamp() | Timestamp. |
+| count_results  | int(10) unsigned | NO   |     | 0                   | Number of results obtained at this point for the search. |
+| count_searches | int(10) unsigned | NO   |     | 0                   | Number of searches, so far, for the same skill or occupation search. |
+| is_active      | tinyint(1)       | NO   |     | 1                   | ? |
 
 
 ## user_skill
+
+Record of skills associated with the user.
 
 | Field       | Type             | Null | Key | Default | Purpose        |
 |-------------|------------------|------|-----|---------|----------------|
 | id          | int(11)          | NO   | PRI | NULL    | Internal ID |
 | user_id     | int(10) unsigned | NO   | MUL | NULL    | Link to user.id.  |
 | skill_id    | int(11)          | NO   | MUL | NULL    | Link to kill.id. |
-| is_selected | tinyint(1)       | NO   |     | NULL    | Whether this skill is selected to be relevant or not for this user. |
+| is_selected | tinyint(1)       | NO   |     | NULL    | ? |
 
 
 ## user_training
+
+Record of training followed by the user in the past (helps to generate the list of skills).
 
 | Field       | Type             | Null | Key | Default | Purpose |
 |-------------|------------------|------|-----|---------|-------|
