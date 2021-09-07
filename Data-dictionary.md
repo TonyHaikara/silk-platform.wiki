@@ -83,16 +83,16 @@ This table defines records of positions/vacancies available and registered and p
 | salary        | double                | YES  |     | NULL    | The offered salary. |
 | currency      | enum('euro','złoty')  | YES  |     | NULL    | The currency for the salary (currently we only support 'euro' and 'złoty'). |
 | created_at    | datetime              | YES  |     | NULL    | Timestamp. |
-| start_at      | datetime              | YES  |     | NULL    | ? |
-| end_at        | datetime              | YES  |     | NULL    | ? |
-| score         | int(10) unsigned      | NO   |     | 0       | ? |
-| max_score     | int(10) unsigned      | NO   |     | 0       | ? |
-| completion    | int(10) unsigned      | NO   |     | 0       | ? |
+| start_at      | datetime              | YES  |     | NULL    | Position available from the date |
+| end_at        | datetime              | YES  |     | NULL    | Position available until the date |
+| score         | int(10) unsigned      | NO   |     | 0       | Hydrated dynamic fields for advanced search |
+| max_score     | int(10) unsigned      | NO   |     | 0       | Hydrated dynamic fields for advanced search |
+| completion    | int(10) unsigned      | NO   |     | 0       | Percentage of completion of training fields |
 | is_validated  | tinyint(1)            | NO   |     | 0       | Whether this position has been validated or not. |
 | validated_at  | datetime              | YES  |     | NULL    | Timestamp. |
 | is_rejected   | tinyint(1)            | NO   |     | 0       | Whether this position has been rejected by an admin or not. |
 | rejected_at   | datetime              | YES  |     | NULL    | Timestamp. |
-| distance      | int(10) unsigned      | NO   |     | 0       | ? |
+| distance      | int(10) unsigned      | NO   |     | 0       | Hydrated dynamic fields for advanced search |
 | is_visible    | tinyint(1)            | NO   |     | 1       | Whether this offer is published for other users to see or... not yet. |
 
 ## position_skill
@@ -145,14 +145,14 @@ As a training-recommendation platform, this table is kind of essential to the pl
 | created_at               | datetime                              | YES  |     | NULL    | Timestamp. |
 | start_at                 | datetime                              | YES  |     | NULL    | At what date the training session starts. |
 | end_at                   | datetime                              | YES  |     | NULL    | At what date the training session ends. |
-| has_sessions             | tinyint(1)                            | NO   |     | 0       | ? |
+| has_sessions             | tinyint(1)                            | NO   |     | 0       | Are there any sessions associated with this training? |
 | is_online                | tinyint(1)                            | NO   |     | 0       | Whether this training is at least partly online. |
 | is_online_monitored      | tinyint(1)                            | NO   |     | 0       | If online, whether this training is tutored. |
 | is_presential            | tinyint(1)                            | NO   |     | 0       | Whether this training is at least partly in person. |
 | url                      | varchar(255)                          | YES  |     | NULL    | URL for more info. |
 | files                    | varchar(255)                          | YES  |     | NULL    | Attached file. |
-| score                    | int(10) unsigned                      | NO   |     | 0       | ? |
-| completion               | int(10) unsigned                      | NO   |     | 0       | ? |
+| score                    | int(10) unsigned                      | NO   |     | 0       | Hydrated dynamic fields for advanced search |
+| completion               | int(10) unsigned                      | NO   |     | 0       | Percentage of completion of training fields |
 | is_validated             | tinyint(1)                            | NO   |     | 0       | Whether this training has been approved by an admin. |
 | validated_at             | datetime                              | YES  |     | NULL    | Timestamp. |
 | is_rejected              | tinyint(1)                            | NO   |     | 0       | Whether this training has been rejected by an admin. |
@@ -164,10 +164,10 @@ As a training-recommendation platform, this table is kind of essential to the pl
 | duration_time_to_seconds | int(11)                               | YES  |     | NULL    | Numeric duration *in seconds* |
 | duration_unity           | enum('hours','days','weeks','months') | YES  |     | NULL    | Numeric duration scale (hours, days, weeks or months) |
 | currency                 | enum('euro','złoty')                  | YES  |     | NULL    | Currency in which the cost is expressed. |
-| max_score                | int(10) unsigned                      | NO   |     | 0       | ? |
-| avg_mark                 | double                                | YES  |     | NULL    | ? |
-| total_mark               | int(10) unsigned                      | NO   |     | 0       | ? |
-| distance                 | int(10) unsigned                      | NO   |     | 0       | ? |
+| max_score                | int(10) unsigned                      | NO   |     | 0       | Hydrated dynamic fields for advanced search |
+| avg_mark                 | double                                | YES  |     | NULL    | Hydrated dynamic fields for advanced search |
+| total_mark               | int(10) unsigned                      | NO   |     | 0       | Hydrated dynamic fields for advanced search |
+| distance                 | int(10) unsigned                      | NO   |     | 0       | Hydrated dynamic fields for advanced search |
 
 ## training_feedback
 
@@ -251,7 +251,7 @@ This stable stores the relationship between a training and skills, both in terms
 | is_suspended          | tinyint(1)       | NO   |     | 0                   | Whether this account has been suspended. |
 | is_suspected          | tinyint(1)       | NO   |     | 0                   | Whether this account has been marked as suspicious (likely SPAM account that should be suspended, but still waiting for confirmation). |
 | is_searches_kept      | tinyint(1)       | NO   |     | 1                   | Whether we keep searches history for this user. |
-| code                  | int(10) unsigned | YES  |     | NULL                | ? |
+| code                  | int(10) unsigned | YES  |     | NULL                | Code sent by e-mail to validate the account |
 | code_created_at       | datetime         | YES  |     | NULL                | Timestamp. |
 | is_listening_position | tinyint(1)       | NO   |     | 1                   | Whether this user is open to job offers. |
 | up_to_distance        | int(10) unsigned | YES  |     | NULL                | Up to what distance (in km) this user is ready to drive/walk to work. |
@@ -297,7 +297,7 @@ History of users' searches for jobs or training sessions.
 | created_at     | datetime         | YES  |     | current_timestamp() | Timestamp. |
 | count_results  | int(10) unsigned | NO   |     | 0                   | Number of results obtained at this point for the search. |
 | count_searches | int(10) unsigned | NO   |     | 0                   | Number of searches, so far, for the same skill or occupation search. |
-| is_active      | tinyint(1)       | NO   |     | 1                   | ? |
+| is_active      | tinyint(1)       | NO   |     | 1                   | Is the search still visible in the user's history |
 
 
 ## user_skill
@@ -309,7 +309,7 @@ Record of skills associated with the user.
 | id          | int(11)          | NO   | PRI | NULL    | Internal ID |
 | user_id     | int(10) unsigned | NO   | MUL | NULL    | Link to user.id.  |
 | skill_id    | int(11)          | NO   | MUL | NULL    | Link to kill.id. |
-| is_selected | tinyint(1)       | NO   |     | NULL    | ? |
+| is_selected | tinyint(1)       | NO   |     | NULL    | - |
 
 
 ## user_training
