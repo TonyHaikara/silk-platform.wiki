@@ -64,6 +64,21 @@ This table forms the relationship between the occupation and the skill tables.
 | relation_type | varchar(255) | NO   |     | NULL    | Whether this skills is "optional" or "essential" for this occupation |
 | skill_type    | varchar(255) | NO   |     | NULL    | Whether the skill is a "knowledge" or a "skill/competence" for this occupation |
 
+## occupation_translation
+
+Table holding the translations for occupations.
+
+| name            | type     | length | default | Purpose |
+|-----------------|----------|--------|---------|---------|
+| id              | INT      | 11     |         |    Internal ID     |
+| occupation_id   | INT      | 11     |         |    Link to occupation.id     |
+| locale          | VARCHAR  | 10     |         |         |
+| preferred_label | LONGTEXT |        |         |         |
+| alt_labels      | LONGTEXT |        | NULL    |         |
+| hidden_labels   | LONGTEXT |        | NULL    |         |
+| definition      | LONGTEXT |        |         |         |
+| description     | LONGTEXT |        | NULL    |         |
+
 
 ## position
 
@@ -94,6 +109,11 @@ This table defines records of positions/vacancies available and registered and p
 | rejected_at   | datetime              | YES  |     | NULL    | Timestamp. |
 | distance      | int(10) unsigned      | NO   |     | 0       | Hydrated dynamic fields for advanced search |
 | is_visible    | tinyint(1)            | NO   |     | 1       | Whether this offer is published for other users to see or... not yet. |
+| is_validated  | TINYINT(1)            | YES  |     | NULL | |
+| validated_at  | DATETIME              | YES  |     | NULL    |      |
+| is_rejected   | TINYINT(1)            | YES  |     | NULL | |
+| rejected_at   | DATETIME              | YES  |     | NULL    | |
+| distance      | INT(10)               | YES  |     | NULL    | Champs dynamique pour calcul de pondération lors d'une recherche de formation |
 
 ## position_skill
 
@@ -125,6 +145,22 @@ Skills list extracted from the ESCO framework.
 | definition      | longtext     | YES  |     | NULL    | Definition of the skill. |
 | in_scheme       | longtext     | YES  |     | NULL    | Link to the online ESCO framework pages about concept schemes. |
 | description     | longtext     | YES  |     | NULL    | Description of the skill. |
+
+
+## skill_translation 
+
+Translations for the skill table.
+
+| name            | type     | length | default | comment |
+|-----------------|----------|--------|---------|---------|
+| id              | INT      | 11     |         |         |
+| skill_id        | INT      | 11     |         |         |
+| locale          | VARCHAR  | 10     |         |         |
+| preferred_label | LONGTEXT |        | NULL    |         |
+| alt_labels      | LONGTEXT |        | NULL    |         |
+| hidden_labels   | LONGTEXT |        | NULL    |         |
+| definition      | LONGTEXT |        | NULL    |         |
+| description     | LONGTEXT |        | NULL    |         |
 
 
 ## training
@@ -255,6 +291,10 @@ This stable stores the relationship between a training and skills, both in terms
 | code_created_at       | datetime         | YES  |     | NULL                | Timestamp. |
 | is_listening_position | tinyint(1)       | NO   |     | 1                   | Whether this user is open to job offers. |
 | up_to_distance        | int(10) unsigned | YES  |     | NULL                | Up to what distance (in km) this user is ready to drive/walk to work. |
+| professional_experience | INT(10)        | YES  |     | NULL                |                 |
+| code                    | INT(10)        | YES  |     | NULL                |                 |
+| code_created_at         | DATETIME       | YES  |     | NULL                |                 |
+
 
 ## user_activity
 
