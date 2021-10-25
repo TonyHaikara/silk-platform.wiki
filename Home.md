@@ -11,7 +11,6 @@ Find out more about the SILKC Path project at http://silkc-project.website/
 # Technical documentation
 
 * [[Coding conventions]]
-* [[Database structure]]
 * [[Files structure]]
 * [[Importing institutions and training]]
 * [[Data dictionary]]
