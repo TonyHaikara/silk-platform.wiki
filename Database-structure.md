@@ -13,7 +13,7 @@
 | in_scheme | Scheme in which this group is|
 | description | |
 
-### Notification
+### notification
 
 |Field|Description|
 |---|---|
@@ -23,7 +23,7 @@
 |created_at||
 |read_at||
 
-### Occupation
+### occupation
 
 |Field|Description|
 |---|---|
@@ -43,7 +43,7 @@
 |description||
 |code||
 
-### Occupation_skill
+### occupation_skill
 
 | Field | Definition |
 | ----- | ---------- |
@@ -53,7 +53,7 @@
 | relation_type | |
 | skill_type | |
 
-### Occupation_translation
+### occupation_translation
 
 Table to manage translations of occupations, as provided by ESCO
 
@@ -68,7 +68,7 @@ Table to manage translations of occupations, as provided by ESCO
 | definition | |
 | description | |
 
-### Position
+### position
 
 | Field | Definition |
 | ----- | ---------- |
@@ -96,7 +96,7 @@ Table to manage translations of occupations, as provided by ESCO
 | rejected_at | |
 | distance | |
 
-### User
+### user
 
 Contains details about all users registered on the platform.
 
