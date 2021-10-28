@@ -15,7 +15,7 @@ Based on the information we collect from the final users, we can provide the ML 
 | User ID | |
 | Year of birth | |
 | City and country of residency | |
-| Acceptable commute distance | |
+| Acceptable commute distance | (`up_to_distance` field) The number of kilometers from his/her residency where the user is willing to travel for work of training |
 | Skills acquired through jobs | |
 | Skills acquired through training | |
 | Skills personally reported as acquired | |
@@ -44,7 +44,7 @@ Based on the information we collect from the final users, we can provide the ML 
 | User ID | |
 | Year of birth | |
 | City and country of residency | |
-| Acceptable commute distance | |
+| Acceptable commute distance | (`up_to_distance` field) The number of kilometers from his/her residency where the user is willing to travel for work of training |
 | Skills acquired through jobs | |
 | Skills acquired through training | |
 | Skills personally reported as acquired | |
