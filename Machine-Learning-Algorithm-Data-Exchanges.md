@@ -25,6 +25,7 @@ Based on the information we collect from the final users, we can provide the ML 
 | Score given to followed training (expressing preference) |
 | Dream occupation | {including skills required for that occupation} |
 | Job openings | Details on job openings in this dream occupation |
+| Professional experience | Number of years since this person started his/her professional life |
 
 ## Obtaining insightful data back from ML
 
