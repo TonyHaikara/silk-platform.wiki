@@ -45,8 +45,8 @@ Based on the information we collect from the final users, we can provide the ML 
 
 | Info | Description (optional) |
 |---|---|
-| User ID | |
-| Recommended training | List of recommend training sessions, by level of confidence |
+| User ID | Integer value |
+| Recommended training | List (array) of recommend training sessions (by Training ID), accompanied by a level of confidence |
 | # of vacancies | The number of vacancies for this dream ocupation currently opened, by distance from the user |
 
 # Job vacancies
