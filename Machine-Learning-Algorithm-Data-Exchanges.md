@@ -6,15 +6,28 @@ There are 2 topics, one major, one minor, for which we expect insightful results
 
 # Training recommendations
 
-## Feeding data to ML
+## Feeding training data to ML
+
+| Info | Description (optional)  |
+| ---- | ----------------------- |
+| Training ID | Unique ID from the SILKC system |
+| Training name | Name of the training (not sure this is necessary) |
+| Skills required | Array of skills (English names or URIs) required in order to enter the training (the user MUST have those to qualify) |
+| Skills acquired | Array of skills (English names or URIs) to be acquired by following the training. |
+| Location | Latitude, Longitude of the training (affected by online training circumstances) |
+| Online | Boolean value indicating if the training is exclusively online (true). False by default. |
+| Cost | Float value. At this point, higher prices lowers preferences, but this might change in the future to be a more precise indicator based on the price of other trainings with similar skills acquired or required. |
+| Duration in hours | Integer value. At this point, we consider a higher duration as lowering the preference for this training. Might change in the future. |
+
+## Feeding user data to ML
 
 Based on the information we collect from the final users, we can provide the ML algorithm with the following information.
 
 | Info | Description (optional)  |
 | ---- | ----------------------- |
-| User ID | |
-| Year of birth | |
-| City and country of residency | |
+| User ID | An integer |
+| Year of birth | An integer year |
+| Coordinates of residency | As latitude, longitude coordinates |
 | Acceptable commute distance | (`up_to_distance` field) The number of kilometers from his/her residency where the user is willing to travel for work of training |
 | Skills acquired through jobs | Array of skills references (could be provided either as English name or URI) the user has acquired through work. This list is considered as very reliable, as previous work experience can usually be verified relatively easily. |
 | Skills acquired through training | Array of skills references (could be provided either as English name or URI) the user has acquired through training. This list is considered as reliable, as previous training experience can usually be proven, although not as easily verified as work experience. |
